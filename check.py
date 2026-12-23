@@ -54,6 +54,7 @@ def check_model():
     need(tuple(out.shape) == (64, 10), f"output is {tuple(out.shape)}, expected (64, 10)")
     sums_to_one = torch.allclose(out.sum(1), torch.ones(64), atol=1e-4)
     need(not (sums_to_one and (out >= 0).all()), "return raw scores. CrossEntropyLoss does the softmax itself")
+    need((out < 0).any(), "no score is ever negative. Is there a ReLU after the last layer? Scores must be free to go below 0")
     a, b, zero = x[:8], x[8:16], torch.zeros(8, 1, 28, 28)
     bend = model(a + b) - model(a) - model(b) + model(zero)
     need(bend.abs().max() > 1e-4, "the net is one straight line. What goes between two Linear layers?")

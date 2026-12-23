@@ -20,11 +20,16 @@ class SimpleNet(nn.Module):
 
     def __init__(self):
         super().__init__()
-        raise NotImplementedError("piece 3")
-
+        self.flatten = nn.Flatten()
+        self.layer1 = nn.Linear(784, 128)
+        self.layer2  = nn.Linear(128, 10)
+        self.relu = nn.ReLU()
     def forward(self, x):
-        raise NotImplementedError("piece 3")
-
+        x = self.flatten(x)
+        x = self.layer1(x)
+        x = self.relu(x)
+        x = self.layer2(x)
+        return x
 
 def train_one_epoch(model, loader, loss_fn, optimizer):
     """Piece 4: one pass over the loader. Return the average batch loss."""
