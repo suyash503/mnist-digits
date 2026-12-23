@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+.venv/
+
+# MNIST download (about 60 MB, torchvision fetches it)
+data/
